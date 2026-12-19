@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>נומי • עמק הכוכבים | 3D</title>
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>נומי וקאפי • עמק הכוכבים</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:none;user-select:none}
 body{margin:0;background:#b3dcfa;font:700 18px Arial,sans-serif;color:#432942;overflow:hidden}
@@ -34,10 +34,18 @@ aside{background:#fff3d7;border-radius:36px;box-shadow:0 7px #a87458;padding:26p
 body[data-part="1"] #hint{bottom:2%;font-size:15px;padding:4px 10px}#stage{unicode-bidi:plaintext}body[data-part=won] #over{background:linear-gradient(transparent 63%,#43192f55);align-items:end;padding-bottom:3vh}
 body[data-part=won] aside{padding:12px 20px;gap:5px}body[data-part=won] #effects{display:none}
 @media(orientation:landscape){body[data-part=won] #over{place-items:center start;direction:ltr;padding-left:4vw}body[data-part=won] aside{direction:rtl;min-width:auto;font-size:16px;padding:13px}body[data-part=won] #result{font-size:19px}body[data-part=won] button{font-size:16px}}
+#pack{direction:ltr;position:absolute;bottom:max(4%,env(safe-area-inset-bottom));left:50%;translate:-50%;display:flex;gap:4px;align-items:center;padding:5px;background:#5530508c;border-radius:27px}
+#pack b{border-radius:50%;background:#fff9e8c9;display:grid;place-items:center;width:clamp(26px,7vw,36px);height:clamp(26px,7vw,36px);color:#7b5661;font-size:18px}
+#pack b.want{background:#ff5b6a;color:white;box-shadow:0 0 0 2px #fff7ca}
+#pack b.in{background:#218676;color:white}
+#plus{position:absolute;top:33%;left:50%;translate:-50%;color:#ffdf51;opacity:0;font-size:36px;-webkit-text-stroke:1px #7c3721;direction:ltr;filter:drop-shadow(0 2px 1px #7c3721)}
+#card{border-radius:19px}#intro h2{background:#452b57}#stage{color:#6a3e51}
+@media(orientation:landscape){body:not([data-part="1"]):not([data-part="3"]) #hint{bottom:20%;max-width:55%;font-size:15px}}
+@media(max-width:370px){#pack b{width:24px;height:24px;font-size:15px}#pack{gap:3px}}
 </style>
 <main id="splash"><canvas id="land"></canvas><canvas id="hud"></canvas>
-<section id="intro"><div class="title"><h1><b>N</b><b>U</b><b>M</b><b>I</b></h1><h2>עֵמֶק הַכּוֹכָבִים</h2></div><button class="pop" id="play">יוֹצְאִים לַמַּסָּע</button></section>
-<div id="ui" hidden><nav><button id="pause" aria-label="השהיה">Ⅱ</button><button id="song" aria-label="מנגינה">♫</button></nav><div id="score"></div><div id="card"><div id="stage"></div><div id="next"></div><div id="track"><div id="bar"></div></div></div><div id="hint"></div><div id="pad"></div><button id="jump" class="pop" aria-label="קפיצה">↑</button></div>
+<section id="intro"><div class="title"><h1><b>N</b><b>U</b><b>M</b><b>I</b></h1><h2>עֵמֶק הַכּוֹכָבִים</h2></div><button class="pop" id="play">לַמַּסָּע עִם קַאפִּי</button></section>
+<div id="ui" hidden><nav><button id="pause" aria-label="השהיה">Ⅱ</button><button id="song" aria-label="מנגינה">♫</button></nav><div id="plus"></div><div id="pack"></div><div id="score"></div><div id="card"><div id="stage"></div><div id="next"></div><div id="track"><div id="bar"></div></div></div><div id="hint"></div><div id="pad"></div><button id="jump" class="pop" aria-label="קפיצה">↑</button></div>
 <section id="over" hidden><aside><div id="result"></div><button id="resume" class="pop">לְהַמְשִׁיךְ</button><button id="effects">צְלִילִים ✓</button><button id="restart">מֵהַתְחָלָה</button></aside></section></main>
 <script>'use strict'
 const $=id=>document.getElementById(id),canvas=$('land'),gl=canvas.getContext('webgl2',{alpha:false,antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:false})
@@ -323,13 +331,13 @@ function landscape(){
  for(let [a,b] of [[-15,19],[64,131]])if(b>near&&a<s+39)plank(0,-.24,-(a+b)/2,23,.24,(b-a)/2,0x96c148,4)
  for(let i=near;i<s+33;i++){
  let x=road(i),wet=water(i+.5)
- if(wet&&!(i>=52&&i<64)){let v=road(i+.5),d=road(i+1)-x;plank(v,-.12,-i-.5,1.99,.12,.544,0xdda566,5,-atan2(d,1))
+ if(wet&&i<30){let v=road(i+.5),d=road(i+1)-x;plank(v,-.12,-i-.5,1.99,.12,.544,0xdda566,5,-atan2(d,1))
  for(let k of [-1,1]){plank(v+k*1.91,-.11,-i-.5,.09,.16,.536,0x894c33,0,-atan2(d,1));if(i%2==0){plank(x+1.87*k,.21,-i,.085,.41,.089,0x864d39);ball(x+1.87*k,.635,-i,.124,.125,.124,0xffca64,7)}}}
  for(let d of [-1,1]){
  let a=i*7+d+93,px=x+d*(4.12+rand(a)*2.2),z=-i
  if(!wet&&i%4==0&&abs(i-12)>2&&abs(i-87)>3){tree(px,0,z,.67+rand(a+1)*.82,a);shade(px,0,z,1.57,1.23)}
  if(i%5==0){small(x+9*d,-1,z,5.43,3+rand(a)*2,4.76,wet?0x60bf8c:0x8acc60);tree(x+8*d,.4,z,1+rand(a)*.53,a+20)}
- if(wet){if(i>=52&&i<64&&i%2==0)continue
+ if(wet){if(i>=30&&i<64&&i%2==0)continue
  let u=x+d*(2.63+rand(a+4)*2.1);small(u,-.201,z,.513,.046,.434,0x53ad68)
  if(i%2==0)for(let j=0;j<5;j++)small(u+.084*cos(1.257*j),-.098,z+.083*sin(1.257*j),.101,.117,.087,0xff9bbb)
  }else{
@@ -342,15 +350,15 @@ function landscape(){
  }}
  if(s<18)cottage(road(12)-4.5,-12,true)
  if(s>54)cottage(road(88)+.1,-88,false)
- if(s>8&&s<25)sisi(road(20)-.89,.81+.037*sin(time*2),-20)
- if(s<50||s>63)for(let i=0;i<6;i++){
+ if(s>15&&s<25)sisi(road(20)-.89,.81+.037*sin(time*2),-20)
+ if(s<19||s>63)for(let i=0;i<6;i++){
  let u=road(s)+sin(i*42+time*.52)*3.1,z=-s-5-i*1.52,y=1.28+sin(time*1.74+i)*.42
  for(let d of [-1,1]){small(u+.072*d,y,z,.088,.135,.028,i%2?0xff88a9:0xffc339,0,d*sin(time*10),0,.55*d);small(u+.07*d,y-.1,z,.058,.069,.027,0xffecbe)}small(u,y-.02,z,.025,.101,.031,0x714139)}
 }
 
 const hud=$('hud'),ctx=hud.getContext('2d'),$ui=$('ui')
 let state='home',dist=0,px=0,py=0,vy=0,vx=0,vz=0,part=0,score=0,count=0,stageBank=0,stick=null,turn=0,choice=null,waiting=0,keys=new Set,drag=null,clock=0,stars=[],bits=[],targets=[],bubbles=[],hop=0,camX=0,music=true,fxOn=true,ac,nextBeat=0,beat=0,toast=0,sub=0
-const starts=[0,17.7,30,51,64],ends=[17.7,29,51,63,85],names=['מַטַּע הַכּוֹכָבִים','הַגֶּשֶׁר שֶׁל סִיסִי','דֶּרֶךְ הָאֲגַם','הַנָּהָר שֶׁל תַּנִּי','גִּבְעַת הַשְּׁקִיעָה']
+const starts=[0,17.7,30,51,64],ends=[17.7,29,51,63,85],names=['מַטַּע הַכּוֹכָבִים','הַגֶּשֶׁר שֶׁל סִיסִי','שַׁיִט בָּאֲגַם','הַנָּהָר שֶׁל תַּנִּי','גִּבְעַת הַשְּׁקִיעָה']
 const fruit=[[[4,0,1],[9,1.03,2],[14,-.92,3]],[],[[34,-.88,4],[40,.91,5],[46,-.62,6]],[],[[68,.65,7],[73,-1.22,8],[78,.94,9],[82,0,10]]],pairs=[[2,4],[3,3],[5,2]],holes=[3,6,9]
 let prizes=[];let saved;try{saved=JSON.parse(localStorage.numiValley)}catch{}
 function tone(n,v=.06,d=.36,mel=false){if(!ac||state!='play'||!(mel?music:fxOn))return
@@ -360,16 +368,16 @@ function sing(){if(time<nextBeat)return;nextBeat=time+.284;let i=beat++%32,n=[4,
 function say(s,d=4){$('hint').textContent=s;$('hint').hidden=!s;toast=time+d}
 function save(p,b){saved={p,b};try{localStorage.numiValley=JSON.stringify(saved)}catch{}}
 function points(n){score+=n;$('score').textContent='★ '+score}
-function info(){
+function info(){refreshPack();
  $('stage').textContent='\u2066'+(part+1)+' / 5\u2069  ·  '+names[part]
  $('next').textContent=part==1?'גִּרְרִי לַמָּקוֹם הֶחָסֵר':part==3?'לְאֵיפֹה נִשְׂחֶה?':fruit[part][count]?'הַתַּפּוּחַ הַבָּא  '+fruit[part][count][2]:'קָדִימָה!'
  $('jump').hidden=$('pad').hidden=part%2==1
 }
 function startStage(p,b){
- document.body.dataset.part=p;part=p;prizes=([[6.55,11.6],[],[37,43],[],[70.7,75.65,80.21]][p]).map(s=>({s,taken:false}));stageBank=score=b;count=0;state='play';dist=starts[p];px=camX=road(dist);py=vy=vx=vz=ear=earV=lean=stride=hop=turn=waiting=0;yaw=PI;choice=stick=drag=null;keys.clear();stars=[];bits=[];clock=time;sub=0
+ document.body.dataset.part=p;part=p;combo=0;companionX=road(starts[p])+.72;bonusEnd=-1;miss=-9;dropTime=-9;prizes=([[6.55,11.6],[],[37,43],[],[70.7,75.65,80.21]][p]).map(s=>({s,taken:false}));stageBank=score=b;count=0;state='play';dist=starts[p];px=camX=road(dist);py=vy=vx=vz=ear=earV=lean=stride=hop=turn=waiting=0;yaw=PI;choice=stick=drag=null;keys.clear();stars=[];bits=[];clock=time;sub=0
  for(let i=1;i<ends[p]-starts[p]-1;i+=1.36){let s=starts[p]+i;if(fruit[p].every(f=>abs(f[0]-s)>.84))stars.push([s,1.01*sin(i*.85),false])}
  $('intro').hidden=$('over').hidden=true;$ui.hidden=false;points(0);info();save(p,b)
- say(['גִּרְרִי לְפָנִים לָרוּץ. הַחֵץ מַקְפִּיץ','הַשְׁלִימִי אֶת הַגֶּשֶׁר שֶׁל סִיסִי','אִסְפִי תַּפּוּחִים עַל הַגֶּשֶׁר','הַחְלִיקִי לַצַּד שֶׁיֵּשׁ בּוֹ יוֹתֵר. שָׁוֶה? גְּעִי בְּתַנִּי','עוֹד אַרְבָּעָה תַּפּוּחִים וְהִגַּעְנוּ!'][p],p==3?7:3.5);if(p==1)say('',0)
+ say(['גִּרְרִי לְמַעְלָה כְּדֵי לָרוּץ','הַשְׁלִימִי אֶת הַגֶּשֶׁר שֶׁל סִיסִי','גִּרְרִי לַצְּדָדִים לְהַשִּׁיט אֶת הָרַפְסוֹדָה','הַחְלִיקִי לַצַּד שֶׁיֵּשׁ בּוֹ יוֹתֵר. שָׁוֶה? גְּעִי בְּתַנִּי','עוֹד אַרְבָּעָה תַּפּוּחִים וְהִגַּעְנוּ!'][p],p==3?7:3.5);if(p==1)say('',0)
 }
 function onBegin(){try{ac??=new AudioContext;ac.resume()}catch{}startStage(saved?.p||0,saved?.b||0)}
 function endStage(){
@@ -395,24 +403,26 @@ function update(dt){
  if(keys.has('ArrowUp')||keys.has('w'))z=1;if(keys.has('ArrowDown')||keys.has('s'))z=-1
  let norm=max(1,hypot(x,z));x/=norm;z/=norm
  let f=fruit[part][count],goal=ends[part]
- let vv=waiting?0:4.88*z,xx=waiting?0:3.58*x
+ if(stick&&abs(x)>.2&&abs(z)<.21&&part==2)z=.59
+ let vv=waiting?0:(part==2?4.33:4.92)*z,xx=waiting?0:3.8*x
  vz=mix(vz,vv,1-exp(-dt*(z?9:14)));vx=mix(vx,xx,1-exp(-dt*12))
  let old=dist;dist=clamp(dist+vz*dt,starts[part],f?f[0]-.35:goal)
  let side=px-road(old),edge=part==2?1.52:1.97
  side=clamp(side+vx*dt,-edge,edge);px=road(dist)+side
- let v=hypot(vx,vz),target=v>.28?atan2(vx+.28*vz*cos(dist*.145),-vz):yaw
+ let v=hypot(vx,vz),target=part==2?PI-vx*.125:v>.28?atan2(vx+.28*vz*cos(dist*.145),-vz):yaw
  yaw+=atan2(sin(target-yaw),cos(target-yaw))*(1-exp(-dt*12))
  lean=mix(lean,v/5,1-exp(-dt*9));stride+=dt*min(15,v*3.03)
- if(py>0||vy>0){vy-=16*dt;py+=vy*dt;if(py<=0){py=vy=hop=0;landing=1;tone(-5,.026,.17)}}
+ if(py>0||vy>0){vy-=16*dt;py+=vy*dt;if(py<=0){py=vy=hop=0;landing=1;spinAt=time;tone(-5,.026,.17)}}
  landing*=exp(-dt*13)
  let goalEar=lean*.73+.16*sin(stride*2)*lean+.08*vy-.5*landing
  earV+=(goalEar-ear)*116*dt-earV*13*dt;ear+=earV*dt
+ if(f&&(part>0||count>0)&&abs(dist-f[0])<.88&&abs(side-alternative(f)[1])<.58&&time-miss>1.65){miss=time;combo=0;tone(-4);say('חַפְּשִׂי אֶת '+f[2],1.3)}
  if(f&&abs(dist-f[0])<.8&&abs(side-f[1])<.72&&py<1.27){
- count++;spray(px,1,-dist);points(10);info();chime(12,16,19);say('',0)}
+ count++;spray(px,1,-dist);points(10);info();chime(12,16,19);say('',0);catchWave();if(count===fruit[part].length)say('אֶל הַסַּל שֶׁל קַאפִּי!',2.2)}
  else if(f&&dist>=f[0]-.36&&time>toast)say(side>f[1]?'גִּרְרִי שְׂמֹאלָה':'גִּרְרִי יָמִינָה',1.3)
- for(let st of stars)if(!st[2]&&abs(st[0]-dist)<.52&&abs(st[1]-side)<.63){st[2]=true;points(1);tone(16)}
+ for(let st of stars)if(!st[2]&&abs(st[0]-dist)<.52&&(time<bonusEnd||abs(st[1]-side)<.63)){st[2]=true;points(1);tone(16)}
  if(hop&&py>.48)for(let p of prizes){if(!p.taken&&abs(p.s-dist)<.88&&abs(side)<1.18){p.taken=true;points(5);spray(px,2.1,-dist);chime(12,19,24);say('★ +5',.9)}}
- if(!f&&goal-dist<.06&&!waiting){chime(7,12,16,19);spray(px,1,-dist);waiting=time+.68}
+ if(!f&&goal-dist<.74&&!waiting){chime(7,12,16,19);spray(px,1,-dist);dropTime=time;waiting=time+1.38;vx=vz=0;clearInput()}
 }
 function jump(){if(state!='play'||part%2||hop||waiting)return;hop=1;vy=6.25;chime(5,12)}
 function choose(d){if(choice||part!=3||state!='play')return;let [a,b]=pairs[count];choice={at:time,dir:d,ok:d==Math.sign(b-a)};tone(5);say('',0)}
@@ -461,21 +471,16 @@ function show(){
  let x=road(dist),c=cos(dist*.145)
  camera([x-.77*c+.25*(px-x),tall?4.14:3.76,-dist+(tall?4.98:4.85)],[x+.70*c+.25*(px-x),.76,-dist-(tall?1.84:1.57)],tall?66:55)}
  landscape()
- if(state=='home'||state=='won'){bunny(px,state=='won'?.38*abs(sin(time*3.1)):0,-dist,.17*sin(time*.77),0);if(!tall){for(let j=0;j<4;j++)ball(px+1.4+j*.21,.216,-dist-.54-.09*j,.25,.225,.24,leaf,1);sisi(px+1.24,.68,-dist-.51)}}
+ if(state=='home'||state=='won'){bunny(px,state=='won'?.38*abs(sin(time*3.1)):0,-dist,.17*sin(time*.77),0);if(tall)companion(px+.54,.0,-dist+.31,-.36);if(!tall){companion(px-1.04,0,-dist+.23,.35);for(let j=0;j<4;j++)ball(px+1.4+j*.21,.216,-dist-.54-.09*j,.25,.225,.24,leaf,1);sisi(px+1.24,.68,-dist-.51)}}
  else if(part==3)riverPlay()
  else if(part==1){bridgePlay();bunny(road(dist)-.87,0,-dist-.22,PI+.08,abs(dist-[17.7,20.9,24,28.5][count])>.11?.79:0)}
  else{
  for(let p of prizes)if(!p.taken&&p.s-dist>-.45&&p.s-dist<6.5){
  let x=road(p.s);M=matrix(x,2.24+.096*sin(time*3),-p.s,.73*sin(time*3));charm(0,0,0,.305,0xff9f23);M=origin
  for(let j of [-1,1])ball(x+j*.351,2.25+.096*sin(time*3),-p.s,.155,.064,.068,0xfff9cc,0,0,0,j*.46*sin(time*14))}
- for(let st of stars)if(!st[2]&&st[0]>dist-.6){let x=road(st[0])+st[1];M=matrix(x,.73+.06*sin(time*3+st[0]),-st[0],.73*sin(time*2+st[0]));charm(0,0,0,.188);M=origin}
- for(let i=count;i<fruit[part].length;i++){
- let [s,a,n]=fruit[part][i],x=road(s)+a,h=1.08+.104*sin(time*2.1+n)
- apple(x,h,-s);shade(x,0,-s,.49,.41)
- if(s-dist<9){let delta=s-dist, lift=clamp((3.77-delta)*.73+py*clamp((7-delta)*.41,0,1),0,2.63)
- if(lift>.30){let p=project(x,h+lift,-s+.14);circle(p[0],p[1],clamp(p[2]*.26,13,30),'#da374c')}
- label3(n,x,h+lift,-s+.14,.389)}}
- bunny(px,py,-dist,yaw,lean)
+ for(let st of stars)if(!st[2]&&st[0]>dist-.6){let x=road(st[0])+st[1];if(time<bonusEnd)x=mix(x,px,clamp(1-(st[0]-dist)/3,0,1));M=matrix(x,.73+.06*sin(time*3+st[0]),-st[0],.73*sin(time*2+st[0]));charm(0,0,0,.188);M=origin}
+ dynamicLevel();fireflies()
+ bunny(px,py+(part==2?.068+.032*sin(time*3.2):0),-dist,yaw,part==2?0:lean)
  if(part==0&&dist>10)starGate(17.74)
  if(part==2&&dist>43)starGate(51)
  if(part==4&&dist>78)starGate(85)}
@@ -536,6 +541,95 @@ onkeydown=e=>{if(e.repeat)return
 onkeyup=e=>keys.delete(e.key)
 addEventListener('resize',resize);addEventListener('blur',clearInput)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+let combo=0,miss=-9,spinAt=-9,dropTime=-9,bonusEnd=-1,companionX=0
+function companion(x,y,z,face=0){
+ const chestnut=0xc58351,warm=0xe8ae72
+ shade(x,0,z,.48,.37)
+ M=matrix(x,y+.34+.041*sin(time*5),z,face,.02*sin(time*4),.047*cos(time*4))
+ let pivot=M
+ ball(0,0,0,.345,.304,.351,chestnut,1)
+ for(let d of [-1,1]){
+ ball(.175*d,-.205,.148,.128,.112,.163,0x98562f,1)
+ ball(.28*d,.018,.132,.108,.166,.085,warm,1,0,.48,d*.75)
+ }
+ M=matrix(0,.32,.089,.18*sin(time*1.5),.045*cos(time*3),.045*sin(time*2),pivot)
+ ball(0,0,0,.43,.345,.362,warm,1)
+ for(let d of [-1,1]){
+ ball(.299*d,.261,-.03,.098,.103,.061,0x874828,1)
+ ball(.299*d,.274,.011,.065,.068,.039,0xe59c79)
+ ball(.21*d,-.008,.313,.039,.050,.041,ink,2)
+ small(.213*d-.008,.011,.348,.012,.012,.012,0xffffff,7)
+ ball(.287*d,-.077,.252,.056,.029,.04,blush)
+ }
+ ball(0,-.095,.309,.171,.143,.103,0xa65f3c,1)
+ ball(0,-.053,.407,.052,.034,.018,ink)
+ for(let j=-4;j<=4;j++)small(.019*j,-.118+j*j*.001,.413-.0008*j*j,.012,.011,.008,ink)
+ ball(.02,.401,0,.145,.122,.129,0xff8d20,2)
+ ball(.07,.52,.02,.076,.03,.04,0x6cbd4a,0,0,0,.31)
+ M=origin
+}
+function basket(x,y,z){
+ M=matrix(x,y,z)
+ for(let j=0;j<6;j++)ball(0,.06+j*.093,0,.49+.025*j,.104,.421+.024*j,j%2?0xe59944:0xf4be6c)
+ for(let j=0;j<13;j++)small(.568*cos(j*TAU/13),.278,.49*sin(j*TAU/13),.041,.242,.035,0xc98034)
+ for(let j=0;j<=20;j++)small(.589*cos(j*PI/20),.514+.601*sin(j*PI/20),0,.052,.067,.053,0xad632c)
+ M=origin
+}
+function onTrail(){
+ let finish=ends[part],last=finish-dist,edge=road(finish)
+ if(last<10){
+ let u=clamp((time-dropTime)/.75,0,1)
+ basket(edge-.83,0,-finish)
+ companion(edge+.79,.014+.12*sin(u*PI),-finish+.09,-.37)
+ if(waiting)for(let j=0;j<fruit[part].length;j++){
+ let a=clamp((time-dropTime-j*.11)/.54,0,1),x=mix(px,edge-1.11+j*.19,a),h=mix(1.03,.665,a)+sin(a*PI)*1.72
+ ball(x,h,-finish+.24,.174,.183,.174,0xf83b50,2);small(x+.06,h+.174,-finish+.24,.087,.03,.05,0x75b83f)}
+ }
+ if(part===2){
+ let lift=.032*sin(time*3.2)
+ M=matrix(px,.005+lift,-dist,-.14*cos(dist*.145),.025*sin(time*3.8),.025*sin(time*4.1)-.023*vx)
+ for(let j=-3;j<=3;j++){ball(j*.228,-.103,0,.161,.126,1.13,j%2?0xc67639:0xe5964b);small(j*.228,-.1,1.045,.121,.112,.063,0xffd18a)}
+ for(let d of [-1,1])plank(0,-.015,.647*d,.81,.063,.047,0x804129)
+ M=origin
+ for(let j=0;j<16;j++){let a=(time*1.3+j*.154)%1;small(px+(j%2?1:-1)*(.76+a*.36),-.156+.113*sin(a*PI),-dist+a*1.31,.054,.06,.106,0xd0ffff,7)}
+ }
+ if(part==4&&last>9.95){
+ companionX=mix(companionX,px+.79,1-exp(-.125))
+ companion(companionX,.052*abs(sin(stride)),-dist+.68,PI+.15*vx)
+ }
+}
+function nextFruit(s,a,n,wrong){
+ let diff=s-dist;if(diff>7.8||diff< -1.3)return
+ let x=road(s)+a,h=1.16+.083*sin(time*2.5+n)
+ if(wrong&&time-miss<.65)h+=.21*sin((time-miss)*PI/.65)
+ apple(x,h,-s);shade(x,part==2?-.19:0,-s,.48,.37)
+ let lift=clamp((3.77-diff)*.72+py*clamp((7-diff)*.4,0,1),0,2.34)
+ let [xx,yy,w]=project(x,h+lift,-s+.17)
+ xx=clamp(xx,26,W-26);yy=max(90,yy)
+ if(lift>.3||diff<2.4)circle(xx,yy,clamp(w*.30,17,31),'#c52a46')
+ textAt(n,xx,yy,clamp(.38*w,19,42))
+}
+function refreshPack(){
+ let p=$('pack')
+ p.hidden=partOdd()
+ if(!partOdd())p.innerHTML=fruit[part].map((a,i)=>'<b class="'+(i<count?'in':i==count?'want':'')+'">'+a[2]+'</b>').join('')
+}
+function celebrate(n){$('plus').textContent=n;$('plus').getAnimations().forEach(a=>a.cancel());$('plus').animate([{opacity:0,transform:'translateY(10px) scale(.7)'},{offset:.25,opacity:1,transform:'translateY(0) scale(1.08)'},{opacity:0,transform:'translateY(-42px)'}],{duration:940})}
+function alternative(f){return [f[0],f[1]<0?1.0:-1.0,f[2]==10?8:f[2]+1]}
+function dynamicLevel(){
+ if(!partOdd()){
+ let f=fruit[part][count]
+ if(f){nextFruit(...f,false);if(part>0||count>0)nextFruit(...alternative(f),true)}
+ onTrail()
+ }}
+function catchWave(){combo++;celebrate(combo>=3?'★ × '+combo:'+10');if(combo%3==0){bonusEnd=time+3;chime(14,18,21);say('מַגְנֵט כּוֹכָבִים!',1.6)}}
+function fireflies(){
+ if(state!='play'||partOdd())return
+ if(time<bonusEnd){for(let j=0;j<8;j++){let a=time*4+j*.7854;small(px+.77*cos(a),.98+.28*sin(time*4+2*a),-dist+.73*sin(a),.058,.058,.056,0xffdb39,7)}}
+ if(time-spinAt<.61){let a=(time-spinAt)/.61
+ for(let j=0;j<8;j++){let r=.17+.64*a;small(px+r*cos(j*.785),.024,-dist+r*sin(j*.785),.052,.033,.065,0xffedc8)}}
+}
+
 let last=0
 function frame(ms){let dt=min(.065,(ms-last)/1000);last=ms
  if(state!='paused'){
